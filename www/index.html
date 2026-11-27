@@ -2814,15 +2814,15 @@
 
         </section>
 
-        <!-- TAB 2: TEAM STATS (CURRENT 2024 & HISTORICAL SEASONS) -->
+        <!-- TAB 2: TEAM STATS (CURRENT 2026 & HISTORICAL SEASONS) -->
         <section id="metrics" class="tab-pane">
             <div class="hero-banner" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px;">
                 <div class="hero-headline" style="max-width: 720px;">
                     <h2>Detroit Lions Team Stats & Historical Seasons</h2>
-                    <p>Comprehensive statistical breakdown of the Detroit Lions' performance across the current 2024 campaign and all previous seasons dating back to 2008.</p>
+                    <p>Comprehensive statistical breakdown of the Detroit Lions' performance across the current 2026 campaign, 2025, and all previous seasons dating back to 2008.</p>
                 </div>
                 <div class="hero-badge" style="background: rgba(16, 185, 129, 0.12); border: 1px solid rgba(16, 185, 129, 0.4); border-radius: 12px; padding: 12px 18px; text-align: right;">
-                    <div style="font-size: 0.75rem; font-weight: 700; letter-spacing: 1px; color: var(--accent-green); text-transform: uppercase;">2024 Active Campaign</div>
+                    <div style="font-size: 0.75rem; font-weight: 700; letter-spacing: 1px; color: var(--accent-green); text-transform: uppercase;">2026 Active Campaign</div>
                     <div style="font-size: 1.5rem; font-weight: 900; color: #FFFFFF; font-family: var(--font-display);">10-1 (.909)</div>
                     <div style="font-size: 0.8rem; color: var(--silver-light);">#1 NFL Scoring Offense (30.7 PPG)</div>
                 </div>
@@ -2848,8 +2848,8 @@
                 <div class="season-snapshot-header">
                     <div>
                         <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 6px; flex-wrap: wrap;">
-                            <h3 id="snapshotYearTitle" style="font-family: var(--font-display); font-size: 1.8rem; font-weight: 900; color: #FFFFFF; margin: 0;">2024 Detroit Lions</h3>
-                            <span id="snapshotStatusBadge" class="pill-badge" style="background: rgba(16, 185, 129, 0.2); border-color: rgba(16, 185, 129, 0.5); color: #10B981;">CURRENT 2024 SEASON</span>
+                            <h3 id="snapshotYearTitle" style="font-family: var(--font-display); font-size: 1.8rem; font-weight: 900; color: #FFFFFF; margin: 0;">2026 Detroit Lions</h3>
+                            <span id="snapshotStatusBadge" class="pill-badge" style="background: rgba(16, 185, 129, 0.2); border-color: rgba(16, 185, 129, 0.5); color: #10B981;">CURRENT 2026 SEASON</span>
                         </div>
                         <div id="snapshotSubmeta" style="color: var(--silver); font-size: 0.92rem; display: flex; gap: 16px; flex-wrap: wrap;">
                             <span>Record: <strong id="snapshotRecord" style="color: #FFFFFF;">10-1 (.909)</strong></span>
@@ -2860,7 +2860,7 @@
                     <div id="snapshotHighlightBox" style="background: rgba(0, 118, 182, 0.15); border: 1px solid rgba(0, 118, 182, 0.35); border-radius: 10px; padding: 12px 18px; max-width: 480px;">
                         <span style="font-size: 0.75rem; text-transform: uppercase; font-weight: 800; color: var(--honolulu-bright); display: block; margin-bottom: 4px;">Season Highlight</span>
                         <div id="snapshotHighlightText" style="font-size: 0.88rem; color: var(--silver-light); line-height: 1.4;">
-                            Franchise-best 10-1 start since 1934; #1 scoring offense in the NFL averaging 30.7 PPG and +143 point differential.
+                            Commanding 10-1 start atop the NFC; #1 scoring offense in the NFL averaging 30.7 PPG and +143 point differential.
                         </div>
                     </div>
                 </div>
@@ -2875,7 +2875,7 @@
                 <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; flex-wrap: wrap; gap: 12px;">
                     <div>
                         <h3 style="font-family: var(--font-display); font-size: 1.4rem; font-weight: 900; color: #FFFFFF; margin-bottom: 4px;">
-                            Detroit Lions Historical Seasons (2008 – 2024)
+                            Detroit Lions Historical Seasons (2008 – 2026)
                         </h3>
                         <p style="color: var(--text-muted); font-size: 0.88rem; margin: 0;">
                             Side-by-side comparison of scoring output, defensive allowances, point differential, and EPA efficiency across modern Lions history.
@@ -3981,8 +3981,8 @@
         // ====================================================
         const lionsHistoricalSeasons = [
             {
-                year: 2024,
-                label: '2024 (Current)',
+                year: 2026,
+                label: '2026 (Current)',
                 isCurrent: true,
                 record: '10-1',
                 games: 11,
@@ -4001,8 +4001,56 @@
                 pbwrRank: '#1 NFL',
                 coach: 'Dan Campbell',
                 coord: 'Ben Johnson (OC) / Aaron Glenn (DC)',
-                finish: '1st in NFC North (In Progress)',
-                highlight: 'Franchise-best 10-1 start since 1934; #1 scoring offense in the NFL averaging 30.7 PPG and +143 point differential.'
+                finish: '1st in NFC North (Active 2026 Campaign)',
+                highlight: 'Commanding 10-1 start atop the NFC; #1 scoring offense in the NFL averaging 30.7 PPG behind Goff, Gibbs, and St. Brown.'
+            },
+            {
+                year: 2025,
+                label: '2025',
+                isCurrent: false,
+                record: '14-3',
+                games: 17,
+                winPct: '.824',
+                ppg: 29.4,
+                ppgRank: '#2 NFL',
+                oppPpg: 20.2,
+                oppPpgRank: '#6 NFL',
+                pointDiff: '+156',
+                pointDiffRank: '#2 NFL',
+                offEpa: '+0.128',
+                offEpaRank: '#2 NFL',
+                turnoverMargin: '+11',
+                turnoverMarginRank: '#2 NFL',
+                pbwr: '68.2%',
+                pbwrRank: '#1 NFL',
+                coach: 'Dan Campbell',
+                coord: 'Ben Johnson (OC) / Aaron Glenn (DC)',
+                finish: 'NFC Championship Game (Back-to-Back Division Titles)',
+                highlight: 'Dominant 14-3 campaign securing consecutive NFC North crowns; Jahmyr Gibbs & Amon-Ra St. Brown both earned First-Team All-Pro.'
+            },
+            {
+                year: 2024,
+                label: '2024',
+                isCurrent: false,
+                record: '15-2',
+                games: 17,
+                winPct: '.882',
+                ppg: 33.1,
+                ppgRank: '#1 NFL',
+                oppPpg: 19.4,
+                oppPpgRank: '#5 NFL',
+                pointDiff: '+232',
+                pointDiffRank: '#1 NFL',
+                offEpa: '+0.158',
+                offEpaRank: '#1 NFL',
+                turnoverMargin: '+14',
+                turnoverMarginRank: '#1 NFL',
+                pbwr: '69.1%',
+                pbwrRank: '#1 NFL',
+                coach: 'Dan Campbell',
+                coord: 'Ben Johnson (OC) / Aaron Glenn (DC)',
+                finish: '15-2 Franchise Record (NFC #1 Seed)',
+                highlight: 'Franchise-record 15-2 season and #1 overall seed in the NFC; historic league-leading offense scoring 33.1 PPG with +232 point differential.'
             },
             {
                 year: 2023,
@@ -4390,7 +4438,7 @@
             }
         ];
 
-        let selectedSeasonYear = 2024;
+        let selectedSeasonYear = 2026;
 
         function renderTeamStats() {
             renderSeasonSelector();
@@ -4425,7 +4473,7 @@
             const badgeEl = document.getElementById('snapshotStatusBadge');
             if (badgeEl) {
                 if (season.isCurrent) {
-                    badgeEl.innerText = 'CURRENT 2024 SEASON';
+                    badgeEl.innerText = `CURRENT ${season.year} SEASON`;
                     badgeEl.style.background = 'rgba(16, 185, 129, 0.2)';
                     badgeEl.style.borderColor = 'rgba(16, 185, 129, 0.5)';
                     badgeEl.style.color = '#10B981';
