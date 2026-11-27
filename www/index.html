@@ -888,6 +888,92 @@
         }
 
         /* ---------------------------------------------------- */
+        /* TEAM STATS & HISTORICAL SEASONS                      */
+        /* ---------------------------------------------------- */
+        .season-selector-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            align-items: center;
+        }
+
+        .season-pill {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid var(--border-glass);
+            color: var(--silver-light);
+            font-family: var(--font-display);
+            font-size: 0.88rem;
+            font-weight: 700;
+            padding: 7px 14px;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            user-select: none;
+        }
+
+        .season-pill:hover {
+            border-color: var(--honolulu-bright);
+            color: #FFFFFF;
+            background: rgba(0, 118, 182, 0.18);
+            transform: translateY(-1px);
+        }
+
+        .season-pill.active {
+            background: var(--honolulu-blue);
+            border-color: var(--honolulu-bright);
+            color: #FFFFFF;
+            box-shadow: 0 0 14px rgba(0, 118, 182, 0.45);
+        }
+
+        .season-pill.current-season-pill {
+            border-color: rgba(16, 185, 129, 0.5);
+            color: #A7F3D0;
+        }
+
+        .season-pill.current-season-pill.active {
+            background: #059669;
+            border-color: #10B981;
+            color: #FFFFFF;
+            box-shadow: 0 0 14px rgba(16, 185, 129, 0.45);
+        }
+
+        .season-snapshot-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .season-table-row {
+            cursor: pointer;
+            transition: background 0.15s ease;
+        }
+
+        .season-table-row:hover td {
+            background: rgba(0, 118, 182, 0.14) !important;
+        }
+
+        .season-table-row.active-row td {
+            background: rgba(0, 118, 182, 0.25) !important;
+            color: #FFFFFF;
+        }
+
+        .season-table-row.current-row td {
+            font-weight: 700;
+        }
+
+        .positive-diff {
+            color: var(--accent-green);
+            font-weight: 700;
+        }
+
+        .negative-diff {
+            color: #EF4444;
+            font-weight: 700;
+        }
+
+        /* ---------------------------------------------------- */
         /* PLAYER TABLE & ROSTER GRAPHICS                       */
         /* ---------------------------------------------------- */
         .table-responsive {
@@ -2168,7 +2254,7 @@
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                     <path d="M18 20V10M12 20V4M6 20v-6"/>
                 </svg>
-                Team Advanced Metrics
+                Team Stats
             </button>
             <button class="tab-btn" onclick="switchTab('methodology')">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -2728,92 +2814,98 @@
 
         </section>
 
-        <!-- TAB 2: ADVANCED TEAM METRICS WITH FOOTBALL GRAPHICS -->
+        <!-- TAB 2: TEAM STATS (CURRENT 2024 & HISTORICAL SEASONS) -->
         <section id="metrics" class="tab-pane">
-            <div class="hero-banner">
-                <div class="hero-headline">
-                    <h2>Advanced Team Analytics</h2>
-                    <p>Core statistical indicators measuring offensive explosiveness, trench dominance, and drive conversion rates relative to NFL baselines.</p>
+            <div class="hero-banner" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px;">
+                <div class="hero-headline" style="max-width: 720px;">
+                    <h2>Detroit Lions Team Stats & Historical Seasons</h2>
+                    <p>Comprehensive statistical breakdown of the Detroit Lions' performance across the current 2024 campaign and all previous seasons dating back to 2008.</p>
+                </div>
+                <div class="hero-badge" style="background: rgba(16, 185, 129, 0.12); border: 1px solid rgba(16, 185, 129, 0.4); border-radius: 12px; padding: 12px 18px; text-align: right;">
+                    <div style="font-size: 0.75rem; font-weight: 700; letter-spacing: 1px; color: var(--accent-green); text-transform: uppercase;">2024 Active Campaign</div>
+                    <div style="font-size: 1.5rem; font-weight: 900; color: #FFFFFF; font-family: var(--font-display);">10-1 (.909)</div>
+                    <div style="font-size: 0.8rem; color: var(--silver-light);">#1 NFL Scoring Offense (30.7 PPG)</div>
                 </div>
             </div>
 
-            <div class="stats-grid">
-                <!-- Stat Card 1 -->
-                <div class="stat-card">
-                    <div class="stat-meta">
-                        <span class="stat-label">
-                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--honolulu-bright)" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
-                            Offensive EPA / Play
-                        </span>
-                        <span class="stat-rank">#2 NFL</span>
+            <!-- Season Selector Card -->
+            <div class="season-selector-card" style="background: var(--bg-card); border: 1px solid var(--border-glass); border-radius: 14px; padding: 18px 24px; margin-bottom: 24px;">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; flex-wrap: wrap; gap: 8px;">
+                    <span style="font-family: var(--font-display); font-size: 0.95rem; font-weight: 800; letter-spacing: 0.8px; text-transform: uppercase; color: var(--silver);">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--honolulu-bright)" stroke-width="2" style="vertical-align: -2px; margin-right: 6px;"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                        Select Season to Inspect
+                    </span>
+                    <span style="font-size: 0.82rem; color: var(--text-muted);">Click any season button or table row below to view full statistical breakdown</span>
+                </div>
+                <div id="seasonSelectorBar" class="season-selector-bar">
+                    <!-- Populated by JS -->
+                </div>
+            </div>
+
+            <!-- Featured Season Snapshot -->
+            <div class="season-snapshot-container" style="background: var(--bg-card); border: 1px solid var(--border-active); border-radius: 16px; padding: 24px 28px; margin-bottom: 36px; position: relative; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.4);">
+                <div style="position: absolute; top: 0; left: 0; width: 100%; height: 4px; background: linear-gradient(90deg, var(--honolulu-blue), var(--honolulu-bright), var(--accent-green));"></div>
+                <div class="season-snapshot-header">
+                    <div>
+                        <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 6px; flex-wrap: wrap;">
+                            <h3 id="snapshotYearTitle" style="font-family: var(--font-display); font-size: 1.8rem; font-weight: 900; color: #FFFFFF; margin: 0;">2024 Detroit Lions</h3>
+                            <span id="snapshotStatusBadge" class="pill-badge" style="background: rgba(16, 185, 129, 0.2); border-color: rgba(16, 185, 129, 0.5); color: #10B981;">CURRENT 2024 SEASON</span>
+                        </div>
+                        <div id="snapshotSubmeta" style="color: var(--silver); font-size: 0.92rem; display: flex; gap: 16px; flex-wrap: wrap;">
+                            <span>Record: <strong id="snapshotRecord" style="color: #FFFFFF;">10-1 (.909)</strong></span>
+                            <span>Head Coach: <strong id="snapshotCoach" style="color: #FFFFFF;">Dan Campbell</strong></span>
+                            <span>Result: <strong id="snapshotFinish" style="color: var(--accent-green);">1st in NFC North (Active)</strong></span>
+                        </div>
                     </div>
-                    <div class="stat-value">+0.142</div>
-                    <div class="stat-desc">Expected Points Added per offensive snap. Top-tier efficiency in early down passing and outside zone runs.</div>
+                    <div id="snapshotHighlightBox" style="background: rgba(0, 118, 182, 0.15); border: 1px solid rgba(0, 118, 182, 0.35); border-radius: 10px; padding: 12px 18px; max-width: 480px;">
+                        <span style="font-size: 0.75rem; text-transform: uppercase; font-weight: 800; color: var(--honolulu-bright); display: block; margin-bottom: 4px;">Season Highlight</span>
+                        <div id="snapshotHighlightText" style="font-size: 0.88rem; color: var(--silver-light); line-height: 1.4;">
+                            Franchise-best 10-1 start since 1934; #1 scoring offense in the NFL averaging 30.7 PPG and +143 point differential.
+                        </div>
+                    </div>
                 </div>
 
-                <!-- Stat Card 2 -->
-                <div class="stat-card">
-                    <div class="stat-meta">
-                        <span class="stat-label">
-                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--honolulu-bright)" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-                            Total DVOA
-                        </span>
-                        <span class="stat-rank">#3 NFL</span>
+                <div id="snapshotStatsGrid" class="stats-grid" style="margin-top: 24px; margin-bottom: 0;">
+                    <!-- Dynamically populated stat cards -->
+                </div>
+            </div>
+
+            <!-- Historical Franchise Comparison Table -->
+            <div class="card" style="margin-bottom: 40px;">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; flex-wrap: wrap; gap: 12px;">
+                    <div>
+                        <h3 style="font-family: var(--font-display); font-size: 1.4rem; font-weight: 900; color: #FFFFFF; margin-bottom: 4px;">
+                            Detroit Lions Historical Seasons (2008 – 2024)
+                        </h3>
+                        <p style="color: var(--text-muted); font-size: 0.88rem; margin: 0;">
+                            Side-by-side comparison of scoring output, defensive allowances, point differential, and EPA efficiency across modern Lions history.
+                        </p>
                     </div>
-                    <div class="stat-value">+24.6%</div>
-                    <div class="stat-desc">Defense-adjusted Value Over Average across all game situations, opponents, and situational leverage.</div>
+                    <div style="font-size: 0.8rem; color: var(--silver); background: rgba(255,255,255,0.05); padding: 6px 12px; border-radius: 6px; border: 1px solid var(--border-glass);">
+                        💡 Click any row to load into snapshot view above
+                    </div>
                 </div>
 
-                <!-- Stat Card 3 -->
-                <div class="stat-card">
-                    <div class="stat-meta">
-                        <span class="stat-label">
-                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--honolulu-bright)" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/></svg>
-                            Pass Block Win Rate
-                        </span>
-                        <span class="stat-rank">#1 NFL</span>
-                    </div>
-                    <div class="stat-value">69.4%</div>
-                    <div class="stat-desc">Offensive line holding clean protection blocks for 2.5+ seconds against pass rushes.</div>
-                </div>
-
-                <!-- Stat Card 4 -->
-                <div class="stat-card">
-                    <div class="stat-meta">
-                        <span class="stat-label">
-                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--honolulu-bright)" stroke-width="2"><path d="M6 3v12M18 3v12M6 15h12M12 15v6"/></svg>
-                            Red Zone TD Rate
-                        </span>
-                        <span class="stat-rank">#2 NFL</span>
-                    </div>
-                    <div class="stat-value">71.8%</div>
-                    <div class="stat-desc">Percentage of red zone drives resulting in 6 points. Driven by Ben Johnson's goal-line package schemes.</div>
-                </div>
-
-                <!-- Stat Card 5 -->
-                <div class="stat-card">
-                    <div class="stat-meta">
-                        <span class="stat-label">
-                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--honolulu-bright)" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
-                            Early Down Success
-                        </span>
-                        <span class="stat-rank">#4 NFL</span>
-                    </div>
-                    <div class="stat-value">52.3%</div>
-                    <div class="stat-desc">Efficiency on 1st & 2nd down avoiding 3rd-and-long situations and staying ahead of the chains.</div>
-                </div>
-
-                <!-- Stat Card 6 -->
-                <div class="stat-card">
-                    <div class="stat-meta">
-                        <span class="stat-label">
-                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--honolulu-bright)" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
-                            Pressure Rate Forced
-                        </span>
-                        <span class="stat-rank">#5 NFL</span>
-                    </div>
-                    <div class="stat-value">37.1%</div>
-                    <div class="stat-desc">Defensive front pressure rate generated on opponent dropbacks led by Aidan Hutchinson.</div>
+                <div class="table-responsive">
+                    <table id="historicalStatsTable">
+                        <thead>
+                            <tr>
+                                <th>Season</th>
+                                <th>Record</th>
+                                <th>Win %</th>
+                                <th>PPG</th>
+                                <th>Opp PPG</th>
+                                <th>Diff</th>
+                                <th>Off EPA/P</th>
+                                <th>TO Margin</th>
+                                <th>Finish / Postseason</th>
+                                <th>Head Coach</th>
+                            </tr>
+                        </thead>
+                        <tbody id="historicalStatsTableBody">
+                            <!-- Populated by JS -->
+                        </tbody>
+                    </table>
                 </div>
             </div>
         </section>
@@ -3884,11 +3976,606 @@
             }
         }
 
+        // ====================================================
+        // DETROIT LIONS HISTORICAL SEASONS & TEAM STATS
+        // ====================================================
+        const lionsHistoricalSeasons = [
+            {
+                year: 2024,
+                label: '2024 (Current)',
+                isCurrent: true,
+                record: '10-1',
+                games: 11,
+                winPct: '.909',
+                ppg: 30.7,
+                ppgRank: '#1 NFL',
+                oppPpg: 17.7,
+                oppPpgRank: '#4 NFL',
+                pointDiff: '+143',
+                pointDiffRank: '#1 NFL',
+                offEpa: '+0.142',
+                offEpaRank: '#2 NFL',
+                turnoverMargin: '+10',
+                turnoverMarginRank: '#2 NFL',
+                pbwr: '69.4%',
+                pbwrRank: '#1 NFL',
+                coach: 'Dan Campbell',
+                coord: 'Ben Johnson (OC) / Aaron Glenn (DC)',
+                finish: '1st in NFC North (In Progress)',
+                highlight: 'Franchise-best 10-1 start since 1934; #1 scoring offense in the NFL averaging 30.7 PPG and +143 point differential.'
+            },
+            {
+                year: 2023,
+                label: '2023',
+                isCurrent: false,
+                record: '12-5',
+                games: 17,
+                winPct: '.706',
+                ppg: 27.1,
+                ppgRank: '#5 NFL',
+                oppPpg: 23.2,
+                oppPpgRank: '#23 NFL',
+                pointDiff: '+66',
+                pointDiffRank: '#7 NFL',
+                offEpa: '+0.108',
+                offEpaRank: '#4 NFL',
+                turnoverMargin: '0',
+                turnoverMarginRank: '#16 NFL',
+                pbwr: '67.8%',
+                pbwrRank: '#2 NFL',
+                coach: 'Dan Campbell',
+                coord: 'Ben Johnson (OC) / Aaron Glenn (DC)',
+                finish: 'NFC Championship Game (Division Champions)',
+                highlight: 'Captured first division title in 30 years and won 2 playoff games at Ford Field in historic postseason run.'
+            },
+            {
+                year: 2022,
+                label: '2022',
+                isCurrent: false,
+                record: '9-8',
+                games: 17,
+                winPct: '.529',
+                ppg: 26.6,
+                ppgRank: '#5 NFL',
+                oppPpg: 25.1,
+                oppPpgRank: '#28 NFL',
+                pointDiff: '+26',
+                pointDiffRank: '#11 NFL',
+                offEpa: '+0.084',
+                offEpaRank: '#6 NFL',
+                turnoverMargin: '+7',
+                turnoverMarginRank: '#5 NFL',
+                pbwr: '65.1%',
+                pbwrRank: '#4 NFL',
+                coach: 'Dan Campbell',
+                coord: 'Ben Johnson (OC) / Aaron Glenn (DC)',
+                finish: '2nd in NFC North (Won 8 of last 10)',
+                highlight: 'Breakout offensive season under Ben Johnson; won 8 of final 10 games including knocking Green Bay out of playoffs.'
+            },
+            {
+                year: 2021,
+                label: '2021',
+                isCurrent: false,
+                record: '3-13-1',
+                games: 17,
+                winPct: '.206',
+                ppg: 19.1,
+                ppgRank: '#25 NFL',
+                oppPpg: 27.5,
+                oppPpgRank: '#31 NFL',
+                pointDiff: '-142',
+                pointDiffRank: '#28 NFL',
+                offEpa: '-0.078',
+                offEpaRank: '#26 NFL',
+                turnoverMargin: '-3',
+                turnoverMarginRank: '#21 NFL',
+                pbwr: '58.3%',
+                pbwrRank: '#17 NFL',
+                coach: 'Dan Campbell',
+                coord: 'Anthony Lynn / Dan Campbell (OC) / Aaron Glenn (DC)',
+                finish: '4th in NFC North',
+                highlight: 'Inaugural season of the Dan Campbell & Brad Holmes culture turnaround; Amon-Ra St. Brown rookie emergence.'
+            },
+            {
+                year: 2020,
+                label: '2020',
+                isCurrent: false,
+                record: '5-11',
+                games: 16,
+                winPct: '.313',
+                ppg: 23.6,
+                ppgRank: '#20 NFL',
+                oppPpg: 32.4,
+                oppPpgRank: '#32 NFL',
+                pointDiff: '-140',
+                pointDiffRank: '#28 NFL',
+                offEpa: '-0.021',
+                offEpaRank: '#20 NFL',
+                turnoverMargin: '-9',
+                turnoverMarginRank: '#27 NFL',
+                pbwr: '55.2%',
+                pbwrRank: '#21 NFL',
+                coach: 'Matt Patricia / Darrell Bevell',
+                coord: 'Darrell Bevell (OC) / Cory Undlin (DC)',
+                finish: '4th in NFC North',
+                highlight: 'Final season of Matthew Stafford in Detroit; franchise-worst defensive points allowed per game.'
+            },
+            {
+                year: 2019,
+                label: '2019',
+                isCurrent: false,
+                record: '3-12-1',
+                games: 16,
+                winPct: '.219',
+                ppg: 21.3,
+                ppgRank: '#18 NFL',
+                oppPpg: 26.4,
+                oppPpgRank: '#26 NFL',
+                pointDiff: '-81',
+                pointDiffRank: '#23 NFL',
+                offEpa: '-0.035',
+                offEpaRank: '#21 NFL',
+                turnoverMargin: '-4',
+                turnoverMarginRank: '#21 NFL',
+                pbwr: '56.0%',
+                pbwrRank: '#19 NFL',
+                coach: 'Matt Patricia',
+                coord: 'Darrell Bevell (OC) / Paul Pasqualoni (DC)',
+                finish: '4th in NFC North',
+                highlight: 'Matthew Stafford played MVP-caliber football through 8 games before sustaining season-ending back injury.'
+            },
+            {
+                year: 2018,
+                label: '2018',
+                isCurrent: false,
+                record: '6-10',
+                games: 16,
+                winPct: '.375',
+                ppg: 20.3,
+                ppgRank: '#25 NFL',
+                oppPpg: 22.5,
+                oppPpgRank: '#16 NFL',
+                pointDiff: '-36',
+                pointDiffRank: '#20 NFL',
+                offEpa: '-0.052',
+                offEpaRank: '#23 NFL',
+                turnoverMargin: '-5',
+                turnoverMarginRank: '#22 NFL',
+                pbwr: '57.4%',
+                pbwrRank: '#16 NFL',
+                coach: 'Matt Patricia',
+                coord: 'Jim Bob Cooter (OC) / Paul Pasqualoni (DC)',
+                finish: '4th in NFC North',
+                highlight: 'Kerryon Johnson became the first Lions rusher with 100+ yards in a game in 70 regular season games.'
+            },
+            {
+                year: 2017,
+                label: '2017',
+                isCurrent: false,
+                record: '9-7',
+                games: 16,
+                winPct: '.563',
+                ppg: 25.6,
+                ppgRank: '#7 NFL',
+                oppPpg: 23.5,
+                oppPpgRank: '#21 NFL',
+                pointDiff: '+34',
+                pointDiffRank: '#12 NFL',
+                offEpa: '+0.041',
+                offEpaRank: '#11 NFL',
+                turnoverMargin: '+10',
+                turnoverMarginRank: '#4 NFL',
+                pbwr: '54.1%',
+                pbwrRank: '#22 NFL',
+                coach: 'Jim Caldwell',
+                coord: 'Jim Bob Cooter (OC) / Teryl Austin (DC)',
+                finish: '2nd in NFC North',
+                highlight: 'Stafford passed for 4,446 yards and 29 TDs; Darius Slay led NFL with 8 interceptions and earned First-Team All-Pro.'
+            },
+            {
+                year: 2016,
+                label: '2016',
+                isCurrent: false,
+                record: '9-7',
+                games: 16,
+                winPct: '.563',
+                ppg: 21.6,
+                ppgRank: '#20 NFL',
+                oppPpg: 22.4,
+                oppPpgRank: '#13 NFL',
+                pointDiff: '-12',
+                pointDiffRank: '#17 NFL',
+                offEpa: '+0.012',
+                offEpaRank: '#14 NFL',
+                turnoverMargin: '+1',
+                turnoverMarginRank: '#14 NFL',
+                pbwr: '58.0%',
+                pbwrRank: '#15 NFL',
+                coach: 'Jim Caldwell',
+                coord: 'Jim Bob Cooter (OC) / Teryl Austin (DC)',
+                finish: 'Wild Card Round',
+                highlight: 'Matthew Stafford set an NFL record with 8 fourth-quarter comeback wins, propelling Lions into the playoffs.'
+            },
+            {
+                year: 2015,
+                label: '2015',
+                isCurrent: false,
+                record: '7-9',
+                games: 16,
+                winPct: '.438',
+                ppg: 22.4,
+                ppgRank: '#18 NFL',
+                oppPpg: 25.0,
+                oppPpgRank: '#23 NFL',
+                pointDiff: '-42',
+                pointDiffRank: '#19 NFL',
+                offEpa: '-0.015',
+                offEpaRank: '#18 NFL',
+                turnoverMargin: '-6',
+                turnoverMarginRank: '#23 NFL',
+                pbwr: '56.3%',
+                pbwrRank: '#18 NFL',
+                coach: 'Jim Caldwell',
+                coord: 'Joe Lombardi / Jim Bob Cooter (OC) / Teryl Austin (DC)',
+                finish: '3rd in NFC North',
+                highlight: 'Calvin Johnson caught 88 passes for 1,214 yards and 9 TDs in his final legendary NFL season.'
+            },
+            {
+                year: 2014,
+                label: '2014',
+                isCurrent: false,
+                record: '11-5',
+                games: 16,
+                winPct: '.688',
+                ppg: 20.1,
+                ppgRank: '#22 NFL',
+                oppPpg: 17.6,
+                oppPpgRank: '#3 NFL',
+                pointDiff: '+39',
+                pointDiffRank: '#10 NFL',
+                offEpa: '-0.005',
+                offEpaRank: '#16 NFL',
+                turnoverMargin: '+7',
+                turnoverMarginRank: '#6 NFL',
+                pbwr: '60.5%',
+                pbwrRank: '#12 NFL',
+                coach: 'Jim Caldwell',
+                coord: 'Joe Lombardi (OC) / Teryl Austin (DC)',
+                finish: 'Wild Card Round',
+                highlight: 'Dominant #2 ranked NFL defense spearheaded by Ndamukong Suh, DeAndre Levy, and Glover Quin; allowed only 17.6 PPG.'
+            },
+            {
+                year: 2013,
+                label: '2013',
+                isCurrent: false,
+                record: '7-9',
+                games: 16,
+                winPct: '.438',
+                ppg: 24.7,
+                ppgRank: '#13 NFL',
+                oppPpg: 23.5,
+                oppPpgRank: '#15 NFL',
+                pointDiff: '+20',
+                pointDiffRank: '#14 NFL',
+                offEpa: '+0.010',
+                offEpaRank: '#15 NFL',
+                turnoverMargin: '-12',
+                turnoverMarginRank: '#29 NFL',
+                pbwr: '59.2%',
+                pbwrRank: '#14 NFL',
+                coach: 'Jim Schwartz',
+                coord: 'Scott Linehan (OC) / Jim Washburn (DC)',
+                finish: '3rd in NFC North',
+                highlight: 'Calvin Johnson posted 1,492 receiving yards and 12 TDs, including a 329-yard receiving game vs Dallas.'
+            },
+            {
+                year: 2012,
+                label: '2012',
+                isCurrent: false,
+                record: '4-12',
+                games: 16,
+                winPct: '.250',
+                ppg: 23.2,
+                ppgRank: '#17 NFL',
+                oppPpg: 27.3,
+                oppPpgRank: '#26 NFL',
+                pointDiff: '-66',
+                pointDiffRank: '#22 NFL',
+                offEpa: '-0.028',
+                offEpaRank: '#19 NFL',
+                turnoverMargin: '-16',
+                turnoverMarginRank: '#31 NFL',
+                pbwr: '58.4%',
+                pbwrRank: '#16 NFL',
+                coach: 'Jim Schwartz',
+                coord: 'Scott Linehan (OC) / Gunther Cunningham (DC)',
+                finish: '4th in NFC North',
+                highlight: 'Calvin "Megatron" Johnson set the NFL all-time single-season receiving yardage record: 1,964 yards.'
+            },
+            {
+                year: 2011,
+                label: '2011',
+                isCurrent: false,
+                record: '10-6',
+                games: 16,
+                winPct: '.625',
+                ppg: 29.6,
+                ppgRank: '#4 NFL',
+                oppPpg: 24.2,
+                oppPpgRank: '#23 NFL',
+                pointDiff: '+87',
+                pointDiffRank: '#5 NFL',
+                offEpa: '+0.095',
+                offEpaRank: '#5 NFL',
+                turnoverMargin: '+7',
+                turnoverMarginRank: '#7 NFL',
+                pbwr: '62.0%',
+                pbwrRank: '#9 NFL',
+                coach: 'Jim Schwartz',
+                coord: 'Scott Linehan (OC) / Gunther Cunningham (DC)',
+                finish: 'Wild Card Round',
+                highlight: 'Franchise Renaissance: Matthew Stafford passed for 5,038 yards and 41 TDs, clinching first playoff berth since 1999.'
+            },
+            {
+                year: 2010,
+                label: '2010',
+                isCurrent: false,
+                record: '6-10',
+                games: 16,
+                winPct: '.375',
+                ppg: 22.6,
+                ppgRank: '#16 NFL',
+                oppPpg: 23.1,
+                oppPpgRank: '#19 NFL',
+                pointDiff: '-8',
+                pointDiffRank: '#18 NFL',
+                offEpa: '-0.045',
+                offEpaRank: '#22 NFL',
+                turnoverMargin: '-4',
+                turnoverMarginRank: '#20 NFL',
+                pbwr: '56.8%',
+                pbwrRank: '#17 NFL',
+                coach: 'Jim Schwartz',
+                coord: 'Scott Linehan (OC) / Gunther Cunningham (DC)',
+                finish: '3rd in NFC North',
+                highlight: 'Ndamukong Suh won NFL Defensive Rookie of the Year with 10.0 sacks, becoming a transcendent interior defensive force.'
+            },
+            {
+                year: 2009,
+                label: '2009',
+                isCurrent: false,
+                record: '2-14',
+                games: 16,
+                winPct: '.125',
+                ppg: 16.4,
+                ppgRank: '#29 NFL',
+                oppPpg: 30.9,
+                oppPpgRank: '#32 NFL',
+                pointDiff: '-232',
+                pointDiffRank: '#31 NFL',
+                offEpa: '-0.165',
+                offEpaRank: '#31 NFL',
+                turnoverMargin: '-18',
+                turnoverMarginRank: '#32 NFL',
+                pbwr: '48.9%',
+                pbwrRank: '#30 NFL',
+                coach: 'Jim Schwartz',
+                coord: 'Scott Linehan (OC) / Gunther Cunningham (DC)',
+                finish: '4th in NFC North',
+                highlight: 'Drafted Matthew Stafford #1 overall; broke 19-game franchise losing streak in Week 3 vs Redskins.'
+            },
+            {
+                year: 2008,
+                label: '2008',
+                isCurrent: false,
+                record: '0-16',
+                games: 16,
+                winPct: '.000',
+                ppg: 16.8,
+                ppgRank: '#27 NFL',
+                oppPpg: 32.3,
+                oppPpgRank: '#32 NFL',
+                pointDiff: '-249',
+                pointDiffRank: '#32 NFL',
+                offEpa: '-0.198',
+                offEpaRank: '#32 NFL',
+                turnoverMargin: '-9',
+                turnoverMarginRank: '#27 NFL',
+                pbwr: '46.2%',
+                pbwrRank: '#32 NFL',
+                coach: 'Rod Marinelli',
+                coord: 'Jim Colletto (OC) / Joe Barry (DC)',
+                finish: '4th in NFC North',
+                highlight: 'First 0-16 season in NFL history; spurred complete front office and coaching overhaul.'
+            }
+        ];
+
+        let selectedSeasonYear = 2024;
+
+        function renderTeamStats() {
+            renderSeasonSelector();
+            updateSeasonSnapshot(selectedSeasonYear);
+            renderHistoricalTable();
+        }
+
+        function renderSeasonSelector() {
+            const container = document.getElementById('seasonSelectorBar');
+            if (!container) return;
+            container.innerHTML = lionsHistoricalSeasons.map(s => {
+                const isSelected = s.year === selectedSeasonYear;
+                const activeClass = isSelected ? 'active' : '';
+                const currentClass = s.isCurrent ? 'current-season-pill' : '';
+                return `<button class="season-pill ${currentClass} ${activeClass}" onclick="selectSeason(${s.year})">${s.label}</button>`;
+            }).join('');
+        }
+
+        function selectSeason(year) {
+            selectedSeasonYear = year;
+            renderSeasonSelector();
+            updateSeasonSnapshot(year);
+            highlightHistoricalRow(year);
+        }
+
+        function updateSeasonSnapshot(year) {
+            const season = lionsHistoricalSeasons.find(s => s.year === year) || lionsHistoricalSeasons[0];
+            
+            const titleEl = document.getElementById('snapshotYearTitle');
+            if (titleEl) titleEl.innerText = `${season.year} Detroit Lions`;
+            
+            const badgeEl = document.getElementById('snapshotStatusBadge');
+            if (badgeEl) {
+                if (season.isCurrent) {
+                    badgeEl.innerText = 'CURRENT 2024 SEASON';
+                    badgeEl.style.background = 'rgba(16, 185, 129, 0.2)';
+                    badgeEl.style.borderColor = 'rgba(16, 185, 129, 0.5)';
+                    badgeEl.style.color = '#10B981';
+                } else {
+                    badgeEl.innerText = 'HISTORICAL SEASON';
+                    badgeEl.style.background = 'rgba(0, 118, 182, 0.2)';
+                    badgeEl.style.borderColor = 'rgba(0, 118, 182, 0.5)';
+                    badgeEl.style.color = 'var(--honolulu-bright)';
+                }
+            }
+
+            const recEl = document.getElementById('snapshotRecord');
+            if (recEl) recEl.innerText = `${season.record} (${season.winPct})`;
+
+            const coachEl = document.getElementById('snapshotCoach');
+            if (coachEl) coachEl.innerText = season.coach;
+
+            const finishEl = document.getElementById('snapshotFinish');
+            if (finishEl) {
+                finishEl.innerText = season.finish;
+                finishEl.style.color = season.winPct >= '.500' ? 'var(--accent-green)' : 'var(--silver)';
+            }
+
+            const highlightEl = document.getElementById('snapshotHighlightText');
+            if (highlightEl) highlightEl.innerText = season.highlight;
+
+            const gridEl = document.getElementById('snapshotStatsGrid');
+            if (gridEl) {
+                gridEl.innerHTML = `
+                    <div class="stat-card">
+                        <div class="stat-meta">
+                            <span class="stat-label">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--honolulu-bright)" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+                                Scoring Offense
+                            </span>
+                            <span class="stat-rank">${season.ppgRank}</span>
+                        </div>
+                        <div class="stat-value">${season.ppg} <span style="font-size: 1.1rem; color: var(--silver); font-weight: normal;">PPG</span></div>
+                        <div class="stat-desc">Points scored per game. ${season.ppg >= 27 ? 'Elite high-powered scoring offense.' : 'Offensive scoring output across all regular season matchups.'}</div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-meta">
+                            <span class="stat-label">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--honolulu-bright)" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                                Scoring Defense
+                            </span>
+                            <span class="stat-rank">${season.oppPpgRank}</span>
+                        </div>
+                        <div class="stat-value">${season.oppPpg} <span style="font-size: 1.1rem; color: var(--silver); font-weight: normal;">PPG</span></div>
+                        <div class="stat-desc">Opponent points allowed per game. ${season.oppPpg <= 20 ? 'Top tier defensive lockdown.' : 'Points surrendered to opposing offenses.'}</div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-meta">
+                            <span class="stat-label">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--honolulu-bright)" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                                Point Differential
+                            </span>
+                            <span class="stat-rank">${season.pointDiffRank}</span>
+                        </div>
+                        <div class="stat-value" style="color: ${season.pointDiff.startsWith('+') ? 'var(--accent-green)' : (season.pointDiff.startsWith('-') ? '#EF4444' : '#FFFFFF')};">${season.pointDiff}</div>
+                        <div class="stat-desc">Net scoring margin across regular season play. The purest indicator of true team quality.</div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-meta">
+                            <span class="stat-label">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--honolulu-bright)" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+                                Offensive EPA / Play
+                            </span>
+                            <span class="stat-rank">${season.offEpaRank}</span>
+                        </div>
+                        <div class="stat-value" style="color: ${season.offEpa.startsWith('+') ? 'var(--accent-green)' : (season.offEpa.startsWith('-') ? '#EF4444' : '#FFFFFF')};">${season.offEpa}</div>
+                        <div class="stat-desc">Expected Points Added per offensive snap measuring play-by-play scoring value creation.</div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-meta">
+                            <span class="stat-label">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--honolulu-bright)" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                                Turnover Margin
+                            </span>
+                            <span class="stat-rank">${season.turnoverMarginRank}</span>
+                        </div>
+                        <div class="stat-value" style="color: ${season.turnoverMargin.startsWith('+') ? 'var(--accent-green)' : (season.turnoverMargin.startsWith('-') ? '#EF4444' : '#FFFFFF')};">${season.turnoverMargin}</div>
+                        <div class="stat-desc">Takeaways created minus giveaways surrendered in regular season action.</div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-meta">
+                            <span class="stat-label">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--honolulu-bright)" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/></svg>
+                                Pass Block Win Rate
+                            </span>
+                            <span class="stat-rank">${season.pbwrRank}</span>
+                        </div>
+                        <div class="stat-value">${season.pbwr}</div>
+                        <div class="stat-desc">Offensive line pass protection win rate holding blocks for 2.5+ seconds against pass rushers.</div>
+                    </div>
+                `;
+            }
+        }
+
+        function renderHistoricalTable() {
+            const tbody = document.getElementById('historicalStatsTableBody');
+            if (!tbody) return;
+            tbody.innerHTML = lionsHistoricalSeasons.map(s => {
+                const isActive = s.year === selectedSeasonYear;
+                const activeClass = isActive ? 'active-row' : '';
+                const currentClass = s.isCurrent ? 'current-row' : '';
+                const diffClass = s.pointDiff.startsWith('+') ? 'positive-diff' : (s.pointDiff.startsWith('-') ? 'negative-diff' : '');
+                const yearBadge = s.isCurrent ? `<span class="pill-badge" style="background: rgba(16, 185, 129, 0.2); border-color: rgba(16, 185, 129, 0.5); color: #10B981; font-size: 0.72rem; margin-left: 6px; padding: 2px 6px;">CURRENT</span>` : '';
+                
+                return `
+                    <tr class="season-table-row ${activeClass} ${currentClass}" onclick="selectSeason(${s.year})">
+                        <td style="font-family: var(--font-display); font-weight: 800; font-size: 1.05rem;">
+                            ${s.year} ${yearBadge}
+                        </td>
+                        <td style="font-family: var(--font-mono); font-weight: 700;">${s.record}</td>
+                        <td style="font-family: var(--font-mono);">${s.winPct}</td>
+                        <td style="font-family: var(--font-mono); font-weight: 700;">${s.ppg} <small style="color: var(--text-muted); font-size: 0.75rem;">(${s.ppgRank})</small></td>
+                        <td style="font-family: var(--font-mono); font-weight: 700;">${s.oppPpg} <small style="color: var(--text-muted); font-size: 0.75rem;">(${s.oppPpgRank})</small></td>
+                        <td class="${diffClass}" style="font-family: var(--font-mono);">${s.pointDiff}</td>
+                        <td style="font-family: var(--font-mono);">${s.offEpa} <small style="color: var(--text-muted); font-size: 0.75rem;">(${s.offEpaRank})</small></td>
+                        <td style="font-family: var(--font-mono);">${s.turnoverMargin}</td>
+                        <td style="font-size: 0.85rem; color: ${s.winPct >= '.500' ? 'var(--silver-light)' : 'var(--text-muted)'};">${s.finish}</td>
+                        <td style="font-size: 0.85rem; color: var(--silver);">${s.coach}</td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        function highlightHistoricalRow(year) {
+            document.querySelectorAll('.season-table-row').forEach(row => {
+                row.classList.remove('active-row');
+            });
+            const rows = document.querySelectorAll('.season-table-row');
+            const targetIndex = lionsHistoricalSeasons.findIndex(s => s.year === year);
+            if (targetIndex >= 0 && rows[targetIndex]) {
+                rows[targetIndex].classList.add('active-row');
+            }
+        }
+
         // Initialize on load
         document.addEventListener('DOMContentLoaded', () => {
             renderLineupBoard();
             renderRosterPool();
             calculateProbability();
+            renderTeamStats();
 
             if (window.location.hash === '#lineup') {
                 switchTab('lineup');
